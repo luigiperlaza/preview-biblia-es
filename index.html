@@ -122,11 +122,27 @@ details .in{padding:0 16px 14px;font-size:15px}details .in p{margin:0 0 10px}
 footer{background:var(--dark);color:#cbb79a;font-size:13px;padding:34px 0;text-align:center}footer a{color:#e9c987}footer p{margin:6px 0}
 @media (max-width:820px){.reason,.bridge .grid,.offer .grid,.split{grid-template-columns:1fr;gap:20px}.cards,.toc{grid-template-columns:1fr}.reason{padding:26px 0}.reason img{aspect-ratio:4/3}.hero{padding-top:28px}.section{padding:40px 0}.seal{max-width:220px}.seal b{font-size:48px}}
 
+@media (min-width:821px){.mock:has(.phone) .books{padding:0 120px 60px 0}}
+@media (max-width:820px){.mock:has(.phone) .books{padding:0 0 150px}.phone{width:96px;right:14px;bottom:14px}.phone .ctl{letter-spacing:.15em}}
+
 </style>
-<!-- ============================================================
-     META PIXEL: pega aquí el código base de tu pixel de Meta
-     (PageView + ViewContent) cuando tengas el ID. Nada más rastrea esta página.
-     ============================================================ -->
+<!-- Meta Pixel Code: PixelLibrosBiblia (ID 2211987212731051) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2211987212731051');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2211987212731051&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <script>
   /* ============================================================
      LINK DEL CHECKOUT (HOTMART): cámbialo SOLO aquí.
@@ -134,7 +150,20 @@ footer{background:var(--dark);color:#cbb79a;font-size:13px;padding:34px 0;text-a
      ============================================================ */
   window.CHECKOUT_URL = "#HOTMART_CHECKOUT";
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("a.js-checkout").forEach(function (a) { a.href = window.CHECKOUT_URL; });
+    document.querySelectorAll("a.js-checkout").forEach(function (a) {
+      a.href = window.CHECKOUT_URL;
+      a.addEventListener("click", function (e) {
+        var dest = window.CHECKOUT_URL;
+        if (typeof window.fbq === "function") {
+          try { window.fbq("track", "InitiateCheckout", {value: 19.99, currency: "USD"}); } catch (err) {}
+        }
+        var external = /^https?:\/\//i.test(dest);
+        if (external && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.target !== "_blank") {
+          e.preventDefault();
+          setTimeout(function () { window.location.href = dest; }, 350);
+        }
+      });
+    });
   });
 </script>
 </head>
@@ -145,7 +174,7 @@ footer{background:var(--dark);color:#cbb79a;font-size:13px;padding:34px 0;text-a
 <main>
 <section class="hero"><div class="wrap narrow">
   <h1>6 razones por las que los libros que quitaron de la Biblia <em>merecen estar en todo hogar cristiano</em></h1>
-  <div class="meta"><div class="dot">LQ</div><div>Por el equipo editorial de <b>Los Libros que Quitaron</b><br>Actualizado: diciembre de 2026</div></div>
+  <div class="meta"><div class="dot">LQ</div><div>Por el equipo editorial de <b>Los Libros que Quitaron</b></div></div>
 </div></section>
 
 <div class="wrap">
@@ -274,7 +303,7 @@ footer{background:var(--dark);color:#cbb79a;font-size:13px;padding:34px 0;text-a
       <li>eBook en 3 tomos (PDF y ePub), fácil de leer en el celular</li>
       <li>Audiolibro en español: Enoc y Jubileos completos</li>
     </ul>
-    <div class="launch"><b>Precio de lanzamiento.</b> Acceso inmediato después del pago.</div>
+    <div class="launch">Acceso inmediato después del pago.</div>
     <div class="option">
       <span class="pill">Todo incluido</span>
       <div class="row">
@@ -375,7 +404,7 @@ footer{background:var(--dark);color:#cbb79a;font-size:13px;padding:34px 0;text-a
     <details><summary>¿Cómo y cuándo recibo el acceso?</summary><div class="in"><p>Apenas se confirma tu pago, Hotmart te envía por correo el acceso al área de miembros. Desde ahí descargas los 3 tomos y escuchas el audiolibro.</p></div></details>
     <details><summary>¿Es fácil de leer?</summary><div class="in"><p>Sí. Está en español claro y dividido en 3 tomos en formato A5, pensado para leerse cómodo en el celular. En ePub puedes agrandar la letra todo lo que quieras.</p></div></details>
     <details><summary>¿Qué libros incluye?</summary><div class="in"><p><b>Tomo I:</b> Enoc y Jubileos. <b>Tomo II:</b> 1 y 2 Esdras, Tobías, Judit, Resto de Ester, Sabiduría de Salomón, Eclesiástico, Baruc y la Carta de Jeremías, Oración de Azarías y Cántico de los Tres Jóvenes, Susana, Bel y el Dragón, Oración de Manasés, 1 y 2 Macabeos. <b>Tomo III:</b> 4 Baruc.</p></div></details>
-    <details><summary>¿Viene con audiolibro?</summary><div class="in"><p>Sí. Incluye el audiolibro en español de Enoc y Jubileos completos (unas 10 a 11 horas), en MP3 para escuchar en el celular. Los demás libros se irán agregando en la misma área de miembros.</p></div></details>
+    <details><summary>¿Viene con audiolibro?</summary><div class="in"><p>Sí. Incluye el audiolibro en español de Enoc y Jubileos completos (unas 10 a 11 horas), en MP3 para escuchar en el celular.</p></div></details>
     <details><summary>¿Qué bonos incluye?</summary><div class="in"><p>1) Guía “Cómo leer los libros que quitaron”. 2) Diccionario de Ángeles y Vigilantes. 3) Libro de Jaser. 4) Línea de tiempo + mapa “De Enoc a Etiopía”.</p></div></details>
     <details><summary>¿Reemplaza mi Biblia o la complementa?</summary><div class="in"><p>Tú decides. Muchos lectores los tienen al lado de su Biblia para estudiar y comparar con lo que la Iglesia primitiva leía. Nada de lo que ya tienes se pierde.</p></div></details>
     <details><summary>Garantía de 30 días</summary><div class="in"><p>Lee y escucha todo durante 30 días. Si sientes que no era lo que buscabas, pides el reembolso desde Hotmart con un clic y te devolvemos el 100%. Sin preguntas.</p></div></details>
